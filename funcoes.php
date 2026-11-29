@@ -1,4 +1,3 @@
-
 <?php
 
 // Função responsável por ler um arquivo JSON
