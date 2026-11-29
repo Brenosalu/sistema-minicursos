@@ -84,17 +84,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Cadastro | Sistema de Minicursos</title>
-    <link rel="stylesheet" href="css/estilo.css">
-    <script src="js/scripts.js" defer></script>
-</head>
-<body>
-    <main class="container">
+<?php
+$tituloPagina = 'Cadastro';
+include __DIR__ . '/includes/cabecalho.php';
+?>
         <h1>Criar uma conta</h1>
 
         <?php if ($erro !== ''): ?>
@@ -129,6 +122,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button type="submit" class="botao">Cadastrar</button>
             <p class="rodape-form"><a href="login.php">Já tenho uma conta</a></p>
         </form>
-    </main>
-</body>
-</html>
+<script src="js/scripts.js" defer></script>
+<?php include __DIR__ . '/includes/rodape.php'; ?>

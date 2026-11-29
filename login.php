@@ -42,17 +42,10 @@ if (!$logado && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login | Sistema de Minicursos</title>
-    <link rel="stylesheet" href="css/estilo.css">
-    <script src="js/scripts.js" defer></script>
-</head>
-<body>
-    <main class="container">
+<?php
+$tituloPagina = 'Login';
+include __DIR__ . '/includes/cabecalho.php';
+?>
         <?php if ($logado): ?>
             <h1>Área do usuário</h1>
             <p>Bem-vindo, <?= htmlspecialchars($_SESSION['usuario_nome'] ?? '') ?>!</p>
@@ -85,6 +78,5 @@ if (!$logado && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 <p class="rodape-form"><a href="cadastro.php">Criar uma conta</a></p>
             </form>
         <?php endif; ?>
-    </main>
-</body>
-</html>
+<script src="js/scripts.js" defer></script>
+<?php include __DIR__ . '/includes/rodape.php'; ?>

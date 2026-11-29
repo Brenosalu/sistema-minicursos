@@ -25,16 +25,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sair | Sistema de Minicursos</title>
-    <link rel="stylesheet" href="css/estilo.css">
-</head>
-<body>
-    <main class="container">
+<?php
+$tituloPagina = 'Sair';
+include __DIR__ . '/includes/cabecalho.php';
+?>
         <h1>Sair da conta?</h1>
 
         <?php if ($erro !== ''): ?>
@@ -46,6 +40,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button type="submit" class="botao">Sair</button>
             <a href="login.php">Voltar</a>
         </form>
-    </main>
-</body>
-</html>
+<?php include __DIR__ . '/includes/rodape.php'; ?>
