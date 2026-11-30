@@ -15,6 +15,7 @@ if ($bloqueio === false) {
     if ($agendamentos === false) {
         $erro = 'Não foi possível ler os agendamentos. Verifique o arquivo de dados.';
     } else {
+        
         foreach ($agendamentos as $agendamento) {
             if ($usuarioId !== false && (int) $agendamento['usuario_id'] === $usuarioId) {
                 $meusAgendamentos[] = $agendamento;

@@ -1,4 +1,4 @@
-// Solicita confirmação antes de enviar o formulário de cancelamento.
+// Solicita confirmacao antes de enviar o formulario de cancelamento.
 const formulariosCancelamento = document.querySelectorAll('[data-confirmar-cancelamento]');
 
 formulariosCancelamento.forEach(function (formulario) {

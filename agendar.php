@@ -5,7 +5,6 @@ exigirLogin();
 
 $usuarioId = idAgendamentoValido($_SESSION['usuario_id']);
 $metodo = $_SERVER['REQUEST_METHOD'];
-// detalhes.php já aponta para agendar.php?id=ID. O GET apenas mostra a confirmação.
 $eventoId = idAgendamentoValido($metodo === 'POST' ? ($_POST['evento_id'] ?? null) : ($_GET['id'] ?? null));
 
 if ($usuarioId === false || $eventoId === false || !in_array($metodo, ['GET', 'POST'])) {
@@ -37,7 +36,6 @@ if ($agendamentos === false) {
 }
 
 if ($erro === '' && $metodo === 'POST') {
-    // Gera um identificador numérico único entre os registros existentes.
     $maiorId = 0;
     foreach ($agendamentos as $agendamento) {
         $maiorId = max($maiorId, (int) $agendamento['id']);
@@ -45,6 +43,7 @@ if ($erro === '' && $metodo === 'POST') {
     if ($maiorId === PHP_INT_MAX) {
         $erro = 'Não foi possível gerar um identificador para a inscrição.';
     } else {
+        
         $agendamentos[] = [
             'id' => $maiorId + 1,
             'usuario_id' => $usuarioId,

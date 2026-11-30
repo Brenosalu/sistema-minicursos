@@ -2,7 +2,6 @@
 
 require_once __DIR__ . '/../funcoes.php';
 
-// Redireciona com a mensagem que o cabeçalho do grupo já sabe exibir.
 function mensagemAgendamento($tipo, $texto, $destino = 'meus-agendamentos.php') {
     $_SESSION['msg'] = ['tipo' => $tipo, 'texto' => $texto];
     header('Location: ' . $destino, true, 303);
@@ -38,8 +37,8 @@ function buscarMinicursoAgendamento($eventos, $id) {
     return null;
 }
 
-// A data e o horário são os mesmos usados na parte de minicursos.
 function inicioMinicursoAgendamento($evento) {
+
     $data = $evento['data'] ?? null;
     $horario = $evento['horario'] ?? null;
     if (!is_string($data) || !is_string($horario)
@@ -57,6 +56,7 @@ function inicioMinicursoAgendamento($evento) {
 }
 
 function dadosMinicursoAgendamentoValidos($evento) {
+
     foreach (['nome', 'local', 'descricao'] as $campo) {
         if (!is_string($evento[$campo] ?? null) || trim($evento[$campo]) === '') {
             return false;
@@ -66,8 +66,9 @@ function dadosMinicursoAgendamentoValidos($evento) {
 }
 
 // O arquivo auxiliar impede que duas inscrições simultâneas leiam e gravem
-// a mesma lista ao mesmo tempo. A extensão .tmp já é ignorada pelo Git.
+// a mesma lista ao mesmo tempo.
 function bloquearAgendamentos($modo) {
+
     $arquivo = @fopen(__DIR__ . '/../dados/agendamentos.lock.tmp', 'c');
     if ($arquivo === false) {
         return false;
@@ -84,9 +85,9 @@ function liberarAgendamentos($arquivo) {
     fclose($arquivo);
 }
 
-// Diferencia uma lista vazia de um arquivo com erro, evitando perder dados.
-// Deve ser chamada enquanto o bloqueio acima estiver ativo.
+// Diferencia uma lista vazia de um arquivo com erro pra evitar perder dados.
 function lerAgendamentos() {
+
     $caminho = __DIR__ . '/../dados/agendamentos.json';
     if (!is_file($caminho)) {
         return false;
@@ -122,8 +123,6 @@ function inscricaoExiste($agendamentos, $usuarioId, $eventoId) {
     return false;
 }
 
-// Usa a função compartilhada de gravação, com arquivo temporário como no cadastro.
-// Assim uma falha de gravação não substitui o JSON original por dados incompletos.
 function salvarAgendamentos($agendamentos) {
     $pasta = __DIR__ . '/../dados/';
     $temporario = 'agendamentos-' . bin2hex(random_bytes(16)) . '.tmp';

@@ -3,7 +3,6 @@
 require_once 'includes/funcoes-agendamentos.php';
 exigirLogin();
 
-// Cancelar altera dados e, por isso, só pode ser feito por POST.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !conferirTokenAgendamento()) {
     mensagemAgendamento('erro', 'Cancelamento inválido. Utilize a página Meus agendamentos.');
 }
@@ -25,9 +24,10 @@ $erro = '';
 if ($agendamentos === false) {
     $erro = 'Não foi possível ler os agendamentos. Verifique o arquivo de dados.';
 } else {
+
     $encontrado = false;
     foreach ($agendamentos as $indice => $agendamento) {
-        // O usuário não pode cancelar uma inscrição de outra pessoa.
+        
         if ((int) $agendamento['id'] === $id
             && (int) $agendamento['usuario_id'] === $usuarioId
             && (int) $agendamento['evento_id'] === $eventoId) {
