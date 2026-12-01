@@ -33,7 +33,10 @@ $itensMenu = $logado
 
 <header class="topo">
     <div class="container">
-        <a class="marca" href="<?= $logado ? 'inicio.php' : 'login.php' ?>">Sistema de Minicursos</a>
+        <a class="marca" href="<?= $logado ? 'inicio.php' : 'login.php' ?>">
+            <img src="img/logo.svg" alt="" width="32" height="32">
+            Sistema de Minicursos
+        </a>
         <nav aria-label="Menu principal">
             <ul class="menu">
                 <?php foreach ($itensMenu as $arquivo => $rotulo): ?>

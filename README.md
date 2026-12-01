@@ -1,22 +1,49 @@
 # Sistema de Inscrição em Minicursos
 
-Projeto desenvolvido para a disciplina **SIN 493 – Tópicos Especiais III**, da Universidade Federal de Viçosa (UFV), Campus Rio Paranaíba.
+Projeto desenvolvido para a disciplina **SIN 493 – Tópicos Especiais III (Introdução à Programação Web)**, da Universidade Federal de Viçosa (UFV), Campus Rio Paranaíba, sob orientação do Prof. Bernardo Teixeira de Miranda.
 
 ## 1. Objetivo
 
-Desenvolver um sistema Web que permita cadastrar usuários, consultar minicursos disponíveis, realizar inscrições (agendamentos) e cancelar agendamentos.
+Sistema Web de agendamento de eventos, no qual os eventos são **minicursos**. O sistema permite cadastrar usuários, entrar e sair, cadastrar e consultar minicursos, realizar inscrições (agendamentos) e cancelá-las.
 
-## 2. Tecnologias utilizadas
+## 2. Integrantes nome e matricula
+
+- Yasmin Souza Lima -  8764
+- Nome completo 2
+- Nome completo 3
+- Nome completo 4
+- Nome completo 5
+
+## 3. Tecnologias utilizadas
 
 - HTML5
 - CSS3
 - JavaScript puro
 - PHP puro
-- JSON para armazenamento de dados
+- Arquivos JSON para armazenamento dos dados (lidos e gravados pelo PHP)
 - Git e GitHub para versionamento
 - XAMPP (Apache e PHP) para execução local
 
-## 3. Como executar o projeto
+Não foram utilizados frameworks, bibliotecas externas nem banco de dados.
+
+## 4. Funcionalidades implementadas
+
+1. Cadastro de usuário (nome, e-mail, senha e confirmação), sem permitir e-mail repetido.
+2. Login com e-mail e senha (senhas armazenadas com `password_hash()` e conferidas com `password_verify()`).
+3. Sessão PHP para manter o usuário conectado.
+4. Opção **Sair**, que encerra a sessão.
+5. Cadastro de minicurso (nome, descrição, data, horário e local) por qualquer usuário conectado.
+6. Listagem dos minicursos cadastrados.
+7. Página de detalhes de cada minicurso.
+8. Agendamento (inscrição) em um minicurso.
+9. Página **Meus agendamentos**, com apenas as inscrições do usuário conectado.
+10. Cancelamento de agendamento, com confirmação em JavaScript.
+11. Bloqueio de inscrição repetida do mesmo usuário no mesmo minicurso.
+12. Mensagens de sucesso e de erro após as operações.
+
+Outros recursos: página inicial com resumo e próximos minicursos, validações em JavaScript (campos obrigatórios, senhas iguais, botão de mostrar/ocultar senha), revalidação de todos os dados no PHP, bloqueio das páginas internas para quem não fez login e layout adaptado a telas menores.
+
+## 5. Como executar o projeto
 
 **Passo 1:** Instale o XAMPP e o Git.
 
@@ -40,27 +67,26 @@ Desenvolver um sistema Web que permita cadastrar usuários, consultar minicursos
 
 `http://localhost/sistema-minicursos/`
 
-## 4. Organização do projeto
+### Usuário de teste
 
-- `index.php`: página inicial provisória.
-- `funcoes.php`: funções compartilhadas de leitura, gravação e controle de sessão.
-- `cabecalho.php` e `rodape.php`: início e fim do HTML, compartilhados por todas as páginas (ver seção 8).
-- `dados/`: arquivos JSON e seus modelos.
-- `css/estilo.css`: estilos do sistema (único arquivo de CSS).
-- `js/`: scripts JavaScript.
-- `ESTRUTURA_DADOS.md`: documentação dos campos utilizados no armazenamento.
+Não há usuário pré-cadastrado. Para testar, clique em **Cadastrar** na tela de login, crie uma conta (a senha deve ter pelo menos 6 caracteres) e entre com ela.
 
-## 5. Organização das branches
+## 6. Organização do projeto
 
-- `main`: versão principal.
-- `feature/autenticacao`: login e cadastro de usuários.
-- `feature/minicursos`: cadastro e consulta de minicursos.
-- `feature/agendamentos`: inscrições e cancelamentos.
-- `feature/visual-documentacao`: interface e documentação.
+- **Páginas (raiz):** `index.php` (redireciona para o login ou para o início), `login.php`, `cadastro.php`, `logout.php`, `inicio.php`, `eventos.php`, `detalhes.php`, `criar-evento.php`, `agendar.php`, `cancelar.php` e `meus-agendamentos.php`.
+- `funcoes.php`: funções compartilhadas de leitura e gravação de JSON e de controle de sessão.
+- `includes/`: `cabecalho.php` e `rodape.php` (início e fim do HTML, com o menu, comuns a todas as páginas) e `funcoes-agendamentos.php` (funções dos agendamentos).
+- `css/estilo.css`: estilos do sistema.
+- `js/`: `scripts.js` (cadastro e login) e `agendamentos.js` (confirmação de cancelamento).
+- `img/`: logotipo e imagens das telas.
+- `dados/`: arquivos JSON (apenas os modelos `.exemplo` vão para o GitHub) e `.htaccess`.
+- `ESTRUTURA_DADOS.md`: documentação dos campos de cada arquivo JSON.
 
-Cada integrante deverá trabalhar na branch correspondente à sua responsabilidade e utilizar Pull Requests para integrar as alterações à `main`.
+## 7. Segurança dos dados
 
-## 6. Funções compartilhadas
+Os arquivos JSON reais não são enviados ao GitHub: o `.gitignore` impede o versionamento deles, e o `.htaccess` da pasta `dados/` impede o acesso direto pelo navegador.
+
+## 8. Funções compartilhadas
 
 O arquivo `funcoes.php` disponibiliza:
 
@@ -70,122 +96,29 @@ O arquivo `funcoes.php` disponibiliza:
 - `estaLogado()`: verifica se existe um usuário autenticado.
 - `exigirLogin()`: restringe o acesso às páginas internas.
 
-## 7. Segurança dos dados
+## 9. Estrutura padrão de uma página
 
-Os arquivos JSON reais não devem ser enviados ao GitHub.
-
-O `.gitignore` impede seu versionamento normal e o `.htaccess` impede acesso direto à pasta de dados pelo Apache.
-
-## 8. Guia rápido para quem vai criar páginas
-
-### 8.1 Como começar
-
-1. Atualize sua cópia: `git checkout main` e `git pull`.
-2. Volte para a sua branch: `git checkout feature/sua-branch`.
-3. Traga as novidades da `main`: `git merge main`.
-4. Abra o Apache no XAMPP e teste em `http://localhost/sistema-minicursos/`.
-
-### 8.2 Estrutura de toda página
-
-Toda página usa o cabeçalho e o rodapé compartilhados. Assim o menu e o visual ficam iguais em todo o sistema, e **ninguém cria menu ou CSS próprio**.
+Toda página usa o cabeçalho e o rodapé compartilhados:
 
 ```php
 <?php
 require_once 'funcoes.php';
-exigirLogin();                    // só em páginas internas
+exigirLogin();                    // somente em páginas internas
 
-$tituloPagina = 'Minicursos';     // aparece na aba do navegador
-include 'cabecalho.php';
+$tituloPagina = 'Minicursos';
+include 'includes/cabecalho.php';
 ?>
 
 <h1>Minicursos</h1>
 <!-- conteúdo da página -->
 
-<?php include 'rodape.php'; ?>
+<?php include 'includes/rodape.php'; ?>
 ```
 
-O `cabecalho.php` já abre o `<html>`, carrega o `css/estilo.css` e mostra o menu (que muda se a pessoa estiver logada ou não). O `rodape.php` fecha o HTML.
-
-Se o PHP precisar redirecionar (`header('Location: ...')`), isso deve ser feito **antes** do `include 'cabecalho.php'`, pois depois dele o HTML já começou.
-
-### 8.3 Mensagens de sucesso e erro
-
-Antes de redirecionar, grave a mensagem na sessão:
+Mensagens de sucesso e erro são gravadas na sessão antes do redirecionamento e exibidas pelo cabeçalho:
 
 ```php
 $_SESSION['msg'] = ['tipo' => 'sucesso', 'texto' => 'Inscrição realizada!'];
-// ou: ['tipo' => 'erro', 'texto' => 'E-mail ou senha incorretos.']
-header('Location: eventos.php');
-exit;
 ```
 
-O cabeçalho da página seguinte mostra a mensagem uma única vez e depois a apaga.
 
-### 8.4 Classes de CSS disponíveis
-
-| Classe | Para que serve |
-|---|---|
-| `.formulario` | caixa que envolve um formulário |
-| `.campo` | cada par rótulo + campo (`label` + `input`) |
-| `.campo-senha` + `.alternar-senha` | campo de senha com botão mostrar/ocultar |
-| `.erro-campo` e `.invalido` | mensagem de erro do JavaScript abaixo do campo e borda vermelha |
-| `.botao` | botão principal |
-| `.botao-secundario` | botão de contorno (ações menos importantes) |
-| `.botao-perigo` | botão vermelho (ex.: cancelar agendamento) |
-| `.lista-eventos` e `.evento` | grade de cards de minicursos |
-| `.detalhes` | caixa da página de detalhes |
-| `.vazio` | aviso quando não há nada para listar |
-| `.msg-sucesso` e `.msg-erro` | mensagens (usadas pelo cabeçalho) |
-
-Exemplo de card de minicurso:
-
-```html
-<ul class="lista-eventos">
-  <li class="evento">
-    <h3>Introdução ao PHP</h3>
-    <p class="info">12/12/2026 às 14:00 – Sala 101</p>
-    <div class="acoes">
-      <a class="botao" href="detalhes.php?id=1">Ver detalhes</a>
-    </div>
-  </li>
-</ul>
-```
-
-### 8.5 Fluxo de trabalho com Git
-
-1. Trabalhe só na sua branch.
-2. Antes do commit, rode `git status` e confira se aparecem apenas os seus arquivos (os `.json` reais **não** devem aparecer).
-3. `git add` dos seus arquivos, `git commit -m "mensagem clara"` e `git push`.
-4. Abra um Pull Request para a `main` no GitHub.
-
-### 8.6 Regras do trabalho (resumo do enunciado)
-
-- Apenas HTML, CSS, JavaScript e PHP puros. Dados em arquivos JSON lidos e gravados pelo PHP.
-- Nada de frameworks, bibliotecas JS, Node.js ou banco de dados.
-- O PHP deve revalidar tudo o que o JavaScript validar.
-- Páginas internas exigem login (`exigirLogin()`).
-
-## 9. Situação do desenvolvimento
-
-- Base e Git (estrutura, `funcoes.php`, JSONs): concluída.
-- Estilo base, cabeçalho e rodapé: concluídos.
-- Autenticação: em desenvolvimento.
-- Minicursos: em desenvolvimento.
-- Agendamentos: em desenvolvimento.
-- Página inicial e ajustes finais de visual: em desenvolvimento.
-
-## 10. Informações para a entrega final
-
-**Integrantes:**
-
-- Nome completo 1
-- Nome completo 2
-- Nome completo 3
-- Nome completo 4
-- Nome completo 5
-
-**Funcionalidades implementadas:** a completar.
-
-**Usuário e senha de teste:** a completar.
-
-**Imagens das principais telas:** a completar (login, cadastro, início, minicursos, detalhes, novo minicurso e meus agendamentos).

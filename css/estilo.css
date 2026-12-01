@@ -47,6 +47,10 @@ p { margin: 0 0 1rem; }
 a {
   color: var(--principal);
 }
+.marca{  
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;}
 
 a:hover {
   color: var(--principal-escuro);
