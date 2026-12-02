@@ -9,10 +9,11 @@ Sistema Web de agendamento de eventos, no qual os eventos são **minicursos**. O
 ## 2. Integrantes nome e matricula
 
 - Yasmin Souza Lima -  8764
-- Nome completo 2
-- Nome completo 3
-- Nome completo 4
-- Nome completo 5
+- Rian Duarte Pereira - 8784
+- Sávio Augusto Dias Pereira - 8812
+- Breno Salu Souza de Oliveira - 8783
+- Giordano Lanna - 8744
+
 
 ## 3. Tecnologias utilizadas
 
