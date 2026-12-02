@@ -9,10 +9,10 @@ Sistema Web de agendamento de eventos, no qual os eventos são **minicursos**. O
 ## 2. Integrantes nome e matricula
 
 - Yasmin Souza Lima -  8764
-- Nome completo 2
-- Nome completo 3
-- Nome completo 4
-- Nome completo 5
+- Rian Duarte Pereira - 8784
+- Sávio Augusto Dias Pereira - 8812
+- Breno Salu Souza de Oliveira - 8783
+- Giordano Lanna - 8744
 
 ## 3. Tecnologias utilizadas
 
@@ -96,29 +96,5 @@ O arquivo `funcoes.php` disponibiliza:
 - `estaLogado()`: verifica se existe um usuário autenticado.
 - `exigirLogin()`: restringe o acesso às páginas internas.
 
-## 9. Estrutura padrão de uma página
-
-Toda página usa o cabeçalho e o rodapé compartilhados:
-
-```php
-<?php
-require_once 'funcoes.php';
-exigirLogin();                    // somente em páginas internas
-
-$tituloPagina = 'Minicursos';
-include 'includes/cabecalho.php';
-?>
-
-<h1>Minicursos</h1>
-<!-- conteúdo da página -->
-
-<?php include 'includes/rodape.php'; ?>
-```
-
-Mensagens de sucesso e erro são gravadas na sessão antes do redirecionamento e exibidas pelo cabeçalho:
-
-```php
-$_SESSION['msg'] = ['tipo' => 'sucesso', 'texto' => 'Inscrição realizada!'];
-```
 
 
